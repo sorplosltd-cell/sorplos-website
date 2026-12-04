@@ -67,7 +67,7 @@ if(form){const sel=$('#ftopic');const want=new URLSearchParams(location.search).
   if(!n||(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)&&!ph)){$('#ferr').textContent='Please add your name and an email address or phone number.';return}
   $('#ferr').textContent='';const body=`Name: ${n}\nEmail: ${em}\nPhone: ${ph}\nTopic: ${sel.value}\n\n${$('#fmsg').value.trim()}`;
   $('#pre').textContent=body;$('#mailto').href='mailto:support@sorplos.com?subject='+encodeURIComponent('Sorplos enquiry: '+sel.value)+'&body='+encodeURIComponent(body);
-  $('#wa').href='https://wa.me/2349036476406?text='+encodeURIComponent(body);$('#sent').classList.add('show')});
+  $('#wa').href='https://wa.me/2348100220927?text='+encodeURIComponent(body);$('#sent').classList.add('show')});
  $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#pre').textContent);$('#copy').textContent='Copied'}catch(_){$('#copy').textContent='Select the text to copy'}})}
 
 /* reveal + counters on scroll */

@@ -316,3 +316,4 @@ footer a:hover{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv.pre{opacity:1;transform:none}.pop{opacity:1}}
 .quote .badge{color:#04211e;font-size:11px}
+.util .wa-group .wa+.wa{margin-left:18px}
