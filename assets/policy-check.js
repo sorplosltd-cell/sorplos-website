@@ -606,11 +606,11 @@ window.__PC_CONFIG = Object.assign({"brand":{"product_name":"Sorplos Sentinel","
   // The tool only appears once the service reports it is ready (API key added).
   function checkReady() {
     if (!C.endpoint) return Promise.resolve(false);
-    try { var c = sessionStorage.getItem('pc-ready'); if (c) return Promise.resolve(c === '1'); } catch (e) {}
+    try { if (sessionStorage.getItem('pc-ready') === '1') return Promise.resolve(true); } catch (e) {}
     var url = GAS ? C.endpoint : C.endpoint.replace(/\/$/, '') + '/health';
     return fetch(url).then(function (r) { return r.json(); }).then(function (j) {
       var ok = !!(j && j.ok && j.ready);
-      try { sessionStorage.setItem('pc-ready', ok ? '1' : '0'); } catch (e) {}
+      try { if (ok) sessionStorage.setItem('pc-ready', '1'); else sessionStorage.removeItem('pc-ready'); } catch (e) {} // only remember 'ready', so switching on shows at once
       return ok;
     }).catch(function () { return false; });
   }
